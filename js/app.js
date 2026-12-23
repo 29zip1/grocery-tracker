@@ -413,7 +413,10 @@ function telaCaminho(){
   box.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const row=b.closest('.rota'); if(row.previousElementSibling){ box.insertBefore(row,row.previousElementSibling); gravar(); } });
   box.querySelectorAll('.alca').forEach(h=>{ h.onpointerdown=e=>{ e.preventDefault(); const row=h.closest('.rota'); row.classList.add('arrastando'); h.setPointerCapture(e.pointerId);
     h.onpointermove=ev=>{ const alvo=[...box.children].find(c=>{ if(c===row) return false; const r=c.getBoundingClientRect(); return ev.clientY>r.top&&ev.clientY<r.bottom; });
-      if(alvo){ const r=alvo.getBoundingClientRect(); box.insertBefore(row,ev.clientY<r.top+r.height/2?alvo:alvo.nextSibling); } };
+      if(!alvo) return; const kids=[...box.children]; // move a linha vizinha, não a arrastada (mover a arrastada solta o dedo)
+      const r=alvo.getBoundingClientRect();
+      if(kids.indexOf(alvo)<kids.indexOf(row)){ if(ev.clientY<r.top+r.height/2){ let n=row.previousElementSibling; while(n){ const pv=n.previousElementSibling; const fim=n===alvo; box.insertBefore(n,row.nextSibling); if(fim) break; n=pv; } } }
+      else if(ev.clientY>r.top+r.height/2){ let n=row.nextElementSibling; while(n){ const nx=n.nextElementSibling; const fim=n===alvo; box.insertBefore(n,row); if(fim) break; n=nx; } } };
     h.onpointerup=h.onpointercancel=()=>{ row.classList.remove('arrastando'); h.onpointermove=null; gravar(); }; }; });
 }
 
@@ -461,7 +464,7 @@ async function backup(){
 }
 
 /* ---------- funcionar sem internet e atualizar ---------- */
-if('serviceWorker' in navigator&&location.protocol==='https:'){
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     const avisar=w=>toast('Nova versão do app disponível.','Atualizar',()=>w.postMessage('atualizar'));
     if(reg.waiting&&navigator.serviceWorker.controller) avisar(reg.waiting);

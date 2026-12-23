@@ -223,7 +223,7 @@ const SECS=Object.keys(SEC);
 let baseInfo=null;
 function addBase(base){
   let np=0, nb=0;
-  for(const [b,prod,si,common] of base.b||[]){ const k=norm(b).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); if(!k) continue; if(!BRD.has(k)) BRD.set(k,b); if(BR.has(k)) continue; BR.set(k, common?['','']:[prod||'', si>=0?SECS[si]:'']); nb++; }
+  for(const [b,prod,si,common] of base.b||[]){ const k=norm(b).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); if(!k) continue; if(!BRD.has(k)) BRD.set(k,(b===b.toUpperCase()&&b.length>3)?b.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):b); if(BR.has(k)) continue; BR.set(k, common?['','']:[prod||'', si>=0?SECS[si]:'']); nb++; }
   const CORE=FUZW; const sing=w=>{ if(CORE.has(w)) return w; for(const x of [w.replace(/oes$/,'ao'),w.replace(/aes$/,'ao'),w.replace(/ns$/,'m'),w.replace(/is$/,'l'),w.replace(/s$/,''),w.replace(/es$/,'')]) if(CORE.has(x)) return x; return w; };
   for(const [p0,si] of base.p||[]){ const ph=norm(p0).split(' ').map(sing).join(' '); if(PH.has(ph)||BR.has(ph)) continue; PH.set(ph,SECS[si]); ph.split(' ').forEach(w=>WORDS.add(w)); np++; }
   if(base.acc) for(const [k,v] of Object.entries(base.acc)) if(!ACC[k]) ACC[k]=v;
