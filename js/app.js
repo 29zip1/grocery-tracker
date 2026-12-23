@@ -1,7 +1,7 @@
 /* Grocery Tracker: lista de compras do mercado. Tudo fica salvo neste aparelho. */
 (function(){
 'use strict';
-const VERSAO='1.1.1';
+const VERSAO='1.1.2';
 const CHAVE='gt:v1', CHAVE_COPIAS='gt:copias';
 const R=GTReader.createReader();
 const SECOES=R.sections.slice();
@@ -559,7 +559,7 @@ function telaAjustes(){
   <div class="cartao">
     <div class="versao"><div><h2>Grocery Tracker</h2><p class="desc" style="margin:2px 0 0">Versão ${VERSAO}</p></div><button class="btn peq" id="a-upd">${ic('refresh-cw',16)}Procurar atualização</button></div>
     <div id="upd-msg" class="msg-ok" hidden></div>
-    <p class="nota" style="margin-top:12px">Base de produtos: ${baseInfo?baseInfo.n.toLocaleString('pt-BR')+' produtos vendidos no Brasil':'carregando…'}, de <a href="https://br.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, Open Products Facts, Open Beauty Facts e Open Pet Food Facts, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>. O app guarda só nome, marca e seção. Ícones: Lucide (ISC).</p>
+    <p class="nota" style="margin-top:12px">Base de produtos: <span id="base-n">${baseInfo?baseInfo.n.toLocaleString('pt-BR')+' produtos vendidos no Brasil':'carregando…'}</span>, de <a href="https://br.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, Open Products Facts, Open Beauty Facts e Open Pet Food Facts, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>. O app guarda só nome, marca e seção. Ícones: Lucide (ISC).</p>
   </div>
   </div>${nav('ajustes')}`;
   const msg=(id,t,erro)=>{ const m=$(id); m.hidden=false; m.className=erro?'msg-erro':'msg-ok'; m.textContent=t; };
@@ -582,6 +582,7 @@ function telaAjustes(){
   $('#a-vc').onclick=()=>{ verCopias=!verCopias; const y=window.scrollY; render(); window.scrollTo(0,y); };
   app.querySelectorAll('[data-copia]').forEach(b=>b.onclick=()=>{ const cp=lerCopias().find(x=>x.id===b.dataset.copia); if(cp) confirmarRestauracao({ok:true,dados:cp.dados,criadoEm:cp.quando,versaoApp:cp.versaoApp},'da cópia automática'); });
   $('#a-upd').onclick=()=>procurarAtualizacao(t=>msg('#upd-msg',t));
+  if(!baseInfo) baseOk.then(()=>{ const e=$('#base-n'); if(e&&baseInfo) e.textContent=baseInfo.n.toLocaleString('pt-BR')+' produtos vendidos no Brasil'; });
 }
 
 /* ---------- funcionar sem internet e atualizar ---------- */

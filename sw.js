@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet. Atualiza só quando você toca em "Atualizar".
-const CACHE='gt-1.1.1';
+const CACHE='gt-1.1.2';
 const ARQUIVOS=['./','index.html','css/app.css?v=4','js/icones.js?v=4','js/leitura.js?v=4','js/app.js?v=4','data/base.json','data/nomes.json','vendor/xlsx.mini.min.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'}))))); });
 // cache:'reload' = sempre baixa do site na instalação, nunca usa cópia velha guardada pelo navegador
