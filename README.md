@@ -15,3 +15,5 @@ e Open Pet Food Facts (produtos marcados como vendidos no Brasil), disponibiliza
 Esses arquivos derivados também estão sob a ODbL. O app guarda só nome, marca e seção.
 
 `vendor/xlsx.mini.min.js`: SheetJS Community Edition 0.18.5, licença Apache 2.0.
+
+Ícones: [Lucide](https://lucide.dev), licença ISC.

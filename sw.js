@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir sem internet. Atualiza só quando você toca em "Atualizar".
-const CACHE='gt-1.0.2';
-const ARQUIVOS=['./','index.html','css/app.css?v=3','js/leitura.js?v=3','js/app.js?v=3','data/base.json','data/nomes.json','vendor/xlsx.mini.min.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const CACHE='gt-1.1.0';
+const ARQUIVOS=['./','index.html','css/app.css?v=4','js/icones.js?v=4','js/leitura.js?v=4','js/app.js?v=4','data/base.json','data/nomes.json','vendor/xlsx.mini.min.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS))); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('message',e=>{ if(e.data==='atualizar') self.skipWaiting(); });
