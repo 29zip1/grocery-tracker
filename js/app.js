@@ -1,7 +1,7 @@
 /* Grocery Tracker: lista de compras do mercado. Tudo fica salvo neste aparelho. */
 (function(){
 'use strict';
-const VERSAO='1.0.0';
+const VERSAO='1.0.1';
 const CHAVE='gt:v1';
 const R=GTReader.createReader();
 const SECOES=R.sections.slice();
@@ -173,8 +173,8 @@ function ligarItem(el,l){
   let x0=null,y0=0,dx=0,arr=false;
   inn.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; arr=false; },{passive:true});
   inn.addEventListener('touchmove',e=>{ if(x0==null) return; const ddx=e.touches[0].clientX-x0, ddy=e.touches[0].clientY-y0;
-    if(!arr&&Math.abs(ddx)>12&&Math.abs(ddx)>Math.abs(ddy)*1.3) arr=true; if(arr){ dx=Math.min(0,ddx); inn.style.transition='none'; inn.style.transform=`translateX(${dx}px)`; } },{passive:true});
-  inn.addEventListener('touchend',()=>{ inn.style.transition=''; if(arr&&dx<-80){ inn.style.transform='translateX(-100%)'; setTimeout(()=>marcar(it,it.est==='naotinha'?'falta':'naotinha'),160); } else inn.style.transform=''; if(arr) inn.dataset.arrastou='1'; x0=null; });
+    if(!arr&&Math.abs(ddx)>12&&Math.abs(ddx)>Math.abs(ddy)*1.3){ arr=true; el.classList.add('deslizando'); } if(arr){ dx=Math.min(0,ddx); inn.style.transition='none'; inn.style.transform=`translateX(${dx}px)`; } },{passive:true});
+  inn.addEventListener('touchend',()=>{ inn.style.transition=''; if(!(arr&&dx<-80)) setTimeout(()=>el.classList.remove('deslizando'),220); if(arr&&dx<-80){ inn.style.transform='translateX(-100%)'; setTimeout(()=>marcar(it,it.est==='naotinha'?'falta':'naotinha'),160); } else inn.style.transform=''; if(arr) inn.dataset.arrastou='1'; x0=null; });
   inn.addEventListener('click',e=>{ if(inn.dataset.arrastou){ delete inn.dataset.arrastou; return; } if(e.target.closest('.mais')) return menuItem(l,it); marcar(it,it.est==='peguei'?'falta':'peguei'); });
 }
 function marcar(it,est){ it.est=est; salvar(); const y=window.scrollY; render(); window.scrollTo(0,y); }
@@ -464,13 +464,14 @@ async function backup(){
 }
 
 /* ---------- funcionar sem internet e atualizar ---------- */
+let pediu=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   navigator.serviceWorker.register('sw.js').then(reg=>{
-    const avisar=w=>toast('Nova versão do app disponível.','Atualizar',()=>w.postMessage('atualizar'));
+    const avisar=w=>toast('Nova versão do app disponível.','Atualizar',()=>{ pediu=true; w.postMessage('atualizar'); });
     if(reg.waiting&&navigator.serviceWorker.controller) avisar(reg.waiting);
     reg.addEventListener('updatefound',()=>{ const w=reg.installing; w.addEventListener('statechange',()=>{ if(w.state==='installed'&&navigator.serviceWorker.controller) avisar(w); }); });
   }).catch(()=>{});
-  let recarregou=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!recarregou){ recarregou=true; location.reload(); } });
+  let recarregou=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(pediu&&!recarregou){ recarregou=true; location.reload(); } });
 }
 window.__gt={E:()=>E,R,salvar,render,lerArquivo,linhasDaPlanilha,abrirConferencia,baseOk};
 render();

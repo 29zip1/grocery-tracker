@@ -48,7 +48,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .secao{margin-bottom:8px}
 .secao-h{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 6px;font-weight:700;font-size:15px;color:var(--texto2);text-transform:uppercase;letter-spacing:.3px}
 .secao-ok{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--verde-claro);color:var(--verde-escuro);font-weight:600;font-size:15px;margin-bottom:8px}
-.item{position:relative;overflow:hidden;border-radius:12px;margin-bottom:6px;background:var(--vermelho)}
+.item{position:relative;overflow:hidden;border-radius:12px;margin-bottom:6px}
+.item.deslizando{background:var(--vermelho)}
+.item .swipe-lbl{display:none}.item.deslizando .swipe-lbl{display:block}
 .item-in{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 6px 8px 12px;background:var(--fundo);border:1px solid var(--borda);border-radius:12px;transition:transform .2s;touch-action:pan-y}
 .item .swipe-lbl{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#fff;font-weight:700;font-size:15px}
 .check{width:28px;height:28px;border-radius:14px;border:2px solid var(--cinza2);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700}
