@@ -1,7 +1,7 @@
 /* Grocery Tracker: lista de compras do mercado. Tudo fica salvo neste aparelho. */
 (function(){
 'use strict';
-const VERSAO='1.0.1';
+const VERSAO='1.0.2';
 const CHAVE='gt:v1';
 const R=GTReader.createReader();
 const SECOES=R.sections.slice();

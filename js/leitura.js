@@ -4,22 +4,22 @@
 function createReader(){
 "use strict";
 const SEC = {
- 'Hortifrúti':'alface tomate cebola alho batata batata doce cenoura beterraba abobrinha abobora chuchu pepino pimentao repolho couve brocolis couve flor espinafre rucula agriao cheiro verde coentro cebolinha salsinha hortela manjericao banana maca laranja limao mamao melancia melao abacaxi uva manga pera morango abacate goiaba maracuja tangerina kiwi mandioca macaxeira inhame gengibre milho verde quiabo vagem jilo maxixe batata inglesa ovo',
+ 'Hortifrúti':'uva verde alface tomate cebola alho batata batata doce cenoura beterraba abobrinha abobora chuchu pepino pimentao repolho couve brocolis couve flor espinafre rucula agriao cheiro verde coentro cebolinha salsinha hortela manjericao banana maca laranja limao mamao melancia melao abacaxi uva manga pera morango abacate goiaba maracuja tangerina kiwi mandioca macaxeira inhame gengibre milho verde quiabo vagem jilo maxixe batata inglesa ovo',
  'Padaria':'pao pao frances pao de forma pao de queijo pao integral bisnaguinha bolo torrada rosca croissant sonho',
- 'Açougue':'carne carne moida frango peito de frango coxa de frango sobrecoxa file de frango asa de frango linguica linguica calabresa bacon costela picanha alcatra patinho acem musculo contra file file mignon maminha fraldinha cupim figado peixe tilapia sardinha salmao bisteca lombo pernil carne de sol charque hamburguer salsicha',
+ 'Açougue':'linguica toscana carne carne moida frango peito de frango coxa de frango sobrecoxa file de frango asa de frango linguica linguica calabresa bacon costela picanha alcatra patinho acem musculo contra file file mignon maminha fraldinha cupim figado peixe tilapia sardinha salmao bisteca lombo pernil carne de sol charque hamburguer salsicha',
  'Frios e laticínios':'leite leite integral leite desnatado leite semidesnatado leite em po queijo queijo mussarela queijo prato queijo coalho queijo minas queijo parmesao mussarela parmesao presunto peito de peru mortadela salame requeijao manteiga margarina iogurte iogurte natural creme de leite leite condensado nata coalhada doce de leite bebida lactea ricota cream cheese',
- 'Mercearia':'bolacha agua e sal biscoito agua e sal biscoito maizena filtro de cafe filtro de papel milho de pipoca massa de bolo mistura para bolo fermento para bolo essencia de baunilha essencia cacau cacau em po extrato aveia em flocos panetone chocotone arroz arroz integral feijao feijao carioca feijao preto feijao verde macarrao lasanha farinha farinha panko panko farinha de trigo farinha de mandioca farofa fuba flocao cuscuz tapioca acucar acucar mascavo sal cafe cafe em po cha achocolatado oleo azeite vinagre molho de tomate extrato de tomate catchup ketchup maionese mostarda milho ervilha seleta atum sardinha em lata biscoito bolacha biscoito recheado cream cracker aveia granola cereal fermento fermento biologico gelatina pudim leite de coco coco ralado amendoim castanha pipoca tempero caldo colorau pimenta do reino oregano cominho mel geleia doce goiabada chocolate barra de chocolate bombom pao de mel lentilha grao de bico canjica',
+ 'Mercearia':'uva passa feijao de arranca feijao de corda bolacha agua e sal biscoito agua e sal biscoito maizena filtro de cafe filtro de papel milho de pipoca massa de bolo mistura para bolo fermento para bolo essencia de baunilha essencia cacau cacau em po extrato aveia em flocos panetone chocotone arroz arroz integral feijao feijao carioca feijao preto feijao verde macarrao lasanha farinha farinha panko panko farinha de trigo farinha de mandioca farofa fuba flocao cuscuz tapioca acucar acucar mascavo sal cafe cafe em po cha achocolatado oleo azeite vinagre molho de tomate extrato de tomate catchup ketchup maionese mostarda milho ervilha seleta atum sardinha em lata biscoito bolacha biscoito recheado cream cracker aveia granola cereal fermento fermento biologico gelatina pudim leite de coco coco ralado amendoim castanha pipoca tempero caldo colorau pimenta do reino oregano cominho mel geleia doce goiabada chocolate barra de chocolate bombom pao de mel lentilha grao de bico canjica',
  'Bebidas':'agua agua mineral agua com gas refrigerante coca cola guarana suco suco de caixa cerveja vinho energetico cha gelado isotonico',
  'Congelados':'pizza lasanha congelada sorvete nuggets batata frita congelada polpa polpa de fruta empanado pao de queijo congelado hamburguer congelado',
- 'Limpeza':'detergente sabao sabao em po sabao liquido sabao em barra amaciante agua sanitaria desinfetante limpador multiuso alcool alcool em gel lustra moveis esponja esponja de aco bom bril palha de aco saco de lixo pano de chao pano de prato vassoura rodo cloro tira manchas limpa vidro pinho sol inseticida flanela luva odorizador bom ar pedra sanitaria',
- 'Higiene':'papel higienico sabonete sabonete liquido shampoo condicionador creme dental pasta de dente escova de dente fio dental desodorante absorvente fralda lenco umedecido cotonete algodao aparelho de barbear barbeador creme de barbear protetor solar hidratante enxaguante bucal',
+ 'Limpeza':'balde detergente sabao sabao em po sabao liquido sabao em barra amaciante agua sanitaria desinfetante limpador multiuso alcool alcool em gel lustra moveis esponja esponja de aco bom bril palha de aco saco de lixo pano de chao pano de prato vassoura rodo cloro tira manchas limpa vidro pinho sol inseticida flanela luva odorizador bom ar pedra sanitaria',
+ 'Higiene':'roll on creme de pele papel higienico sabonete sabonete liquido shampoo condicionador creme dental pasta de dente escova de dente fio dental desodorante absorvente fralda lenco umedecido cotonete algodao aparelho de barbear barbeador creme de barbear protetor solar hidratante enxaguante bucal',
  'Pet':'racao areia de gato petisco',
- 'Outros':'pilha vela fosforo isqueiro guardanapo papel toalha papel aluminio filme pvc copo descartavel prato descartavel carvao'
+ 'Outros':'lampada pilha vela fosforo isqueiro guardanapo papel toalha papel aluminio filme pvc copo descartavel prato descartavel carvao'
 };
 // produtos de várias palavras precisam vir como frases; montamos a partir de listas conhecidas
-const MULTI = `bolacha agua e sal|biscoito agua e sal|biscoito maizena|filtro de cafe|filtro de papel|milho de pipoca|massa de bolo|mistura para bolo|fermento para bolo|essencia de baunilha|cacau em po|aveia em flocos|batata doce|couve flor|cheiro verde|milho verde|batata inglesa|pao frances|pao de forma|pao de queijo|pao integral|carne moida|peito de frango|coxa de frango|file de frango|asa de frango|linguica calabresa|contra file|file mignon|carne de sol|leite integral|leite desnatado|leite semidesnatado|leite em po|queijo mussarela|queijo prato|queijo coalho|queijo minas|queijo parmesao|peito de peru|iogurte natural|creme de leite|leite condensado|doce de leite|bebida lactea|cream cheese|arroz integral|feijao carioca|feijao preto|feijao verde|farinha panko|farinha de trigo|farinha de mandioca|acucar mascavo|cafe em po|molho de tomate|extrato de tomate|sardinha em lata|biscoito recheado|cream cracker|fermento biologico|leite de coco|coco ralado|pimenta do reino|barra de chocolate|pao de mel|grao de bico|agua mineral|agua com gas|coca cola|suco de caixa|cha gelado|lasanha congelada|batata frita congelada|polpa de fruta|pao de queijo congelado|hamburguer congelado|sabao em po|sabao liquido|sabao em barra|agua sanitaria|limpador multiuso|alcool em gel|lustra moveis|esponja de aco|bom bril|palha de aco|saco de lixo|pano de chao|pano de prato|tira manchas|limpa vidro|pinho sol|bom ar|pedra sanitaria|papel higienico|sabonete liquido|creme dental|pasta de dente|escova de dente|fio dental|lenco umedecido|aparelho de barbear|creme de barbear|protetor solar|enxaguante bucal|areia de gato|papel toalha|papel aluminio|filme pvc|copo descartavel|prato descartavel`.split('|');
+const MULTI = `linguica toscana|feijao de arranca|feijao de corda|uva verde|uva passa|roll on|creme de pele|bolacha agua e sal|biscoito agua e sal|biscoito maizena|filtro de cafe|filtro de papel|milho de pipoca|massa de bolo|mistura para bolo|fermento para bolo|essencia de baunilha|cacau em po|aveia em flocos|batata doce|couve flor|cheiro verde|milho verde|batata inglesa|pao frances|pao de forma|pao de queijo|pao integral|carne moida|peito de frango|coxa de frango|file de frango|asa de frango|linguica calabresa|contra file|file mignon|carne de sol|leite integral|leite desnatado|leite semidesnatado|leite em po|queijo mussarela|queijo prato|queijo coalho|queijo minas|queijo parmesao|peito de peru|iogurte natural|creme de leite|leite condensado|doce de leite|bebida lactea|cream cheese|arroz integral|feijao carioca|feijao preto|feijao verde|farinha panko|farinha de trigo|farinha de mandioca|acucar mascavo|cafe em po|molho de tomate|extrato de tomate|sardinha em lata|biscoito recheado|cream cracker|fermento biologico|leite de coco|coco ralado|pimenta do reino|barra de chocolate|pao de mel|grao de bico|agua mineral|agua com gas|coca cola|suco de caixa|cha gelado|lasanha congelada|batata frita congelada|polpa de fruta|pao de queijo congelado|hamburguer congelado|sabao em po|sabao liquido|sabao em barra|agua sanitaria|limpador multiuso|alcool em gel|lustra moveis|esponja de aco|bom bril|palha de aco|saco de lixo|pano de chao|pano de prato|tira manchas|limpa vidro|pinho sol|bom ar|pedra sanitaria|papel higienico|sabonete liquido|creme dental|pasta de dente|escova de dente|fio dental|lenco umedecido|aparelho de barbear|creme de barbear|protetor solar|enxaguante bucal|areia de gato|papel toalha|papel aluminio|filme pvc|copo descartavel|prato descartavel`.split('|');
 const BRAND = {omo:['sabão em pó','Limpeza'],ype:['detergente','Limpeza'],veja:['Veja (limpador)','Limpeza'],nescau:['achocolatado','Mercearia'],ninho:['leite em pó','Frios e laticínios'],colgate:['creme dental','Higiene'],qboa:['água sanitária','Limpeza'],candida:['água sanitária','Limpeza'],miojo:['macarrão instantâneo','Mercearia'],knorr:['caldo','Mercearia'],sucrilhos:['cereal','Mercearia'],baygon:['inseticida','Limpeza'],lysoform:['desinfetante','Limpeza'],bombril:['bom bril','Limpeza'],coca:['coca cola','Bebidas']};
-const MOD = new Set('integral desnatado desnatada semidesnatado zero light diet grande grandes pequeno pequena medio media branco branca preto preta vermelho vermelha verde maduro madura maduras natural moido moida ralado ralada fatiado fatiada congelado congelada fresco fresca tradicional sem lactose extra virgem parboilizado agulhinha liquido neutro limao lavanda refil fino finos fina finas grosso espaguete penne parafuso instantaneo caseiro caseira organico organica nanica prata pera morango chocolate baunilha morena'.split(' '));
+const MOD = new Set('integral desnatado desnatada semidesnatado zero light diet grande grandes pequeno pequena medio media branco branca preto preta vermelho vermelha verde maduro madura maduras natural moido moida ralado ralada fatiado fatiada congelado congelada fresco fresca tradicional sem lactose extra virgem parboilizado agulhinha liquido neutro limao lavanda refil fino finos fina finas grosso espaguete spaghetti talharim penne parafuso instantaneo caseiro caseira organico organica nanica prata pera morango chocolate baunilha morena'.split(' '));
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const PH = new Map(); const WORDS = new Set();
 for (const [sec, txt] of Object.entries(SEC)) {
@@ -88,7 +88,7 @@ quero:['','Mercearia'],fugini:['','Mercearia'],heinz:['ketchup','Mercearia'],hel
 'del valle':['suco','Bebidas'],crystal:['agua mineral','Bebidas'],
 omo:['sabao em po','Limpeza'],brilhante:['sabao em po','Limpeza'],ariel:['sabao em po','Limpeza'],ype:['detergente','Limpeza'],limpol:['detergente','Limpeza'],
 comfort:['amaciante','Limpeza'],downy:['amaciante','Limpeza'],'mon bijou':['amaciante','Limpeza'],veja:['limpador','Limpeza'],'pinho sol':['desinfetante','Limpeza'],
-'veja':['limpador','Limpeza'],qboa:['agua sanitaria','Limpeza'],candida:['agua sanitaria','Limpeza'],bombril:['bom bril','Limpeza'],'scotch brite':['esponja','Limpeza'],
+'veja':['limpador','Limpeza'],qboa:['agua sanitaria','Limpeza'],quiboa:['agua sanitaria','Limpeza'],candida:['agua sanitaria','Limpeza'],bombril:['bom bril','Limpeza'],'scotch brite':['esponja','Limpeza'],
 colgate:['creme dental','Higiene'],sorriso:['creme dental','Higiene'],'oral b':['escova de dente','Higiene'],neve:['papel higienico','Higiene'],personal:['papel higienico','Higiene'],
 dove:['','Higiene'],lux:['sabonete','Higiene'],protex:['sabonete','Higiene'],rexona:['desodorante','Higiene'],seda:['shampoo','Higiene'],pantene:['shampoo','Higiene'],
 pampers:['fralda','Higiene'],huggies:['fralda','Higiene'],always:['absorvente','Higiene'],intimus:['absorvente','Higiene'],
@@ -186,9 +186,9 @@ function assign(ev, style){
   }
   return items;
 }
-function parse(text,opt={}){
+function parseOld(text,opt={}){
   CFG=opt;
-  const lines = text.split(/\n+/).map(l=>l.replace(STRIP_WA,''));
+  const lines = Array.isArray(text)?text:text.split(/\n+/).map(l=>l.replace(STRIP_WA,''));
   const lineOf=[]; const rawChunks = lines.flatMap((l,li)=>{ const cs=l.split(/(?<!\d),|,(?!\d)|[;•|]+|\s-\s|\s\+\s/).map(c=>c.trim()).filter(Boolean); cs.forEach(()=>lineOf.push(li)); return cs; });
   const chunks = rawChunks.map(c=>c.replace(/^\s*(?:[-*•✓✔]|\d+[.)])\s+/,''));
   const G=chunks.map(c=>group(tokenize(c)));
@@ -207,7 +207,7 @@ function parse(text,opt={}){
     const known=its.filter(x=>x.flag!=='nova').length;
     const clean=norm(c).replace(/[^a-z ]/g,' ').trim();
     if(!its.length || (known===0 && (/\?/.test(c) || clean.split(/\s+/).length>3)) || (known===0 && /^(ok|blz|beleza|obrigad\w*|valeu|sim|nao|isso|lista( do mes)?|compra)$/.test(clean))) { ignored.push(c.trim()); ignoredIdx.push(ci); return; }
-    items.push(...its); });
+    its.forEach(x=>x.li=lineOf[ci]); items.push(...its); });
   { const ign=new Set(), byLine=new Map(); chunks.forEach((c,ci)=>{ const li=lineOf[ci]; if(!byLine.has(li)) byLine.set(li,[]); byLine.get(li).push(ci); });
     const ignIdx=[]; let k=0; // posições ignoradas por ordem
     const ignoredSet=new Set(ignoredIdx); const out=[];
@@ -216,6 +216,101 @@ function parse(text,opt={}){
   for(const it of items){ it.key=norm(it.name).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); it.name=pretty(it.name); }
   return {items, ignored, titles, style};
 }
+
+// ---------- lista com marcadores: uma linha = um item ----------
+const MARK=/^\s*([*•▪◦·\-–—✓✔]|\d{1,2}[.)])\s+/;
+const SIZEW=new Set('grande grandes pequeno pequena pequenos pequenas medio media medios medias familia gigante mini'.split(' '));
+const FRAC={'½':0.5,'¼':0.25,'¾':0.75,'⅓':1/3,'⅔':2/3};
+const EMOJI=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
+const TITLE_KEYS=[[/hortifruti|hortifrut|frutas|verduras|legumes|\bfeira\b|sacolao/,'Hortifrúti'],[/padaria|\bpaes\b|\bpao\b/,'Padaria'],[/acougue|\bcarnes?\b|proteinas?|\bfrangos?\b|peixes|peixaria/,'Açougue'],[/frios|laticinios|\bleites\b|derivados|queijos/,'Frios e laticínios'],[/mercearia|\bgraos\b|\bmassas\b|biscoitos|bolachas|\bbolos?\b|ingredientes|\bdoces\b|cafe da manha|enlatados|temperos|cereais|acompanhamentos/,'Mercearia'],[/bebidas/,'Bebidas'],[/congelados/,'Congelados'],[/limpeza/,'Limpeza'],[/higiene|beleza|farmacia|banheiro|perfumaria/,'Higiene'],[/\bpet\b|animais|cachorros?|\bgatos?\b/,'Pet'],[/utensilios|utilidades|\bcasa\b|domesticos?|domesticas?|\boutros\b|bazar/,'Outros']];
+function titleSec(t){ const n=norm(t); let best=null,bi=1e9; for(const [re,sx] of TITLE_KEYS){ const m=n.match(re); if(m&&m.index<bi){ bi=m.index; best=sx; } } return best; }
+function numOf(x){ x=String(x).trim(); if(FRAC[x]!=null) return FRAC[x]; if(/^\d+(?:[.,]\d+)?$/.test(x)) return parseFloat(x.replace(',','.')); if(/^\d+\/\d+$/.test(x)){ const [a,b]=x.split('/'); return +b?a/b:null; } return null; }
+function startsKnown(words){ for(let L=Math.min(6,words.length);L>=2;L--){ const p=words.slice(0,L).join(' '); if(PH.has(p)||PH2.has(p)) return true; } return false; }
+function canonKey(t){ return norm(t).replace(/[^a-z0-9% ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>canon(w)).join(' '); }
+function secOfName(base){
+  const k1=norm(base).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(), k2=canonKey(base);
+  if(PH.has(k1)) return PH.get(k1); if(PH.has(k2)) return PH.get(k2);
+  const ev=group(tokenize(base));
+  for(const e of ev) if(e.k==='p'&&e.sec) return e.sec;
+  return '';
+}
+// lê uma linha que é um item só; devolve null se não der
+function lineItem(content){
+  let s=content.replace(EMOJI,' ').replace(/\s+/g,' ').trim();
+  const notes=[]; let qty=null, unit=null;
+  s=s.replace(/\(([^)]*)\)/g,(m,x)=>{ x=x.trim(); const n=numOf(x); if(n!=null&&qty==null){ qty=n; return ' '; } if(x) notes.push(x); return ' '; }).replace(/\s+/g,' ').trim();
+  const mSize=s.match(/\s+de\s+((?:\d+(?:[.,]\d+)?|½|¼|¾|meio|meia)\s*(?:kg|g|gr|l|lt|litros?|ml|quilos?|kilos?|gramas?)\.?(?:\s+cada)?)\s*$/i);
+  if(mSize){ notes.unshift(mSize[1].replace(/\s+/g,' ').replace(/(\d)\s*(kg|g|ml|l)\b/i,'$1 $2')); s=s.slice(0,mSize.index).trim(); }
+  const w=s.split(' ').filter(Boolean); let i=0, m;
+  const f=w[0]||'', fn=norm(f);
+  if((m=f.match(/^(\d+(?:[.,]\d+)?)x?$/i))){ qty=parseFloat(m[1].replace(',','.')); i=1; if(norm(w[1]||'')==='x') i=2; }
+  else if((m=f.match(/^x(\d+)$/i))){ qty=+m[1]; i=1; }
+  else if((m=f.match(/^(\d+(?:[.,]\d+)?)([a-zA-Z]+)$/))&&UNIT[norm(m[2])]){ qty=parseFloat(m[1].replace(',','.')); unit=UNIT[norm(m[2])]; i=1; }
+  else if(numOf(f)!=null){ qty=numOf(f); i=1; }
+  else if(NUMW[fn]!=null&&fn!=='meia'&&fn!=='meio'){ qty=NUMW[fn]; i=1; }
+  else if((fn==='meia'||fn==='meio')&&UNIT[norm(w[1]||'')]){ qty=.5; i=1; }
+  let size=null, unitWord=null;
+  if(i>0&&!unit){ const uw=norm(w[i]||'').replace(/[^a-z]/g,''); const u=UNIT[uw];
+    if(u&&w.length>i+1&&!startsKnown(norm(w.slice(i).join(' ')).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(canon))){ unit=u; unitWord=w[i].toLowerCase(); i++;
+      if(SIZEW.has(norm(w[i]||''))){ size=w[i].toLowerCase(); i++; } } }
+  if(i>0&&/^(de|do|da|dos|das)$/i.test(w[i]||'')) i++;
+  let name=w.slice(i).join(' ');
+  if(qty==null){ let mm;
+    if((mm=name.match(/\s+x\s?(\d+(?:[.,]\d+)?)$/i))){ qty=parseFloat(mm[1].replace(',','.')); name=name.slice(0,mm.index); }
+    else if((mm=name.match(/\s+(\d+(?:[.,]\d+)?)\s*([a-zA-Zçúã]+)?$/))&&(!mm[2]||UNIT[norm(mm[2])])){ qty=parseFloat(mm[1].replace(',','.')); unit=mm[2]?UNIT[norm(mm[2])]:null; name=name.slice(0,mm.index); }
+  }
+  if(size) notes.unshift(unitWord+' '+size);
+  name=name.replace(/^[\s\-–—:]+|[\s.;:,!]+$/g,'').trim();
+  if(!name||!/[a-zA-ZÀ-ÿ]/.test(name)) return null;
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  return {base:name, name:name+(notes.length?' ('+notes.join('; ')+')':''), qty, unit};
+}
+function qtyCount(content){
+  let s=norm(content.replace(/\([^)]*\)/g,' ')).replace(/\s+de\s+(\d+([.,]\d+)?|½|¼|¾|meio|meia)\s*(kg|g|gr|l|lt|litros?|ml|quilos?|kilos?|gramas?)\.?(\s+cada)?\s*$/,'');
+  const t=s.split(/\s+/).filter(Boolean); let n=0;
+  t.forEach((x,k)=>{ if(/^\d+([.,]\d+)?%$/.test(x)) return; if(/^\d/.test(x)||/^x\d+$/.test(x)||FRAC[x]!=null) n++; else if(NUMW[x]!=null&&((x!=='meia'&&x!=='meio')||UNIT[t[k+1]])) n++; });
+  return n;
+}
+function parse(text,opt={}){
+  CFG=opt;
+  const lines=String(text).split('\n').map(l=>l.replace(STRIP_WA,'').trim());
+  const ne=lines.filter(Boolean);
+  const bulletN=ne.filter(l=>/^\s*[*•▪◦·\-–—✓✔]\s+/.test(l)).length, numN=ne.filter(l=>/^\s*\d{1,2}[.)]\s+/.test(l)).length;
+  const listy=ne.length>=3&&(bulletN+numN)/ne.length>=0.4;
+  const kind=new Array(lines.length).fill(''), tSec=new Array(lines.length).fill(null), singles=[], titles=[], ignoredT=[];
+  let cur=null;
+  lines.forEach((l,li)=>{
+    if(!l){ return; }
+    const mk=l.match(MARK), numbered=mk&&/\d/.test(mk[1]), content=mk?l.slice(mk[0].length):l;
+    const q=qtyCount(content);
+    const isTitle=q===0&&(/:\s*$/.test(l)||(numbered&&bulletN>0)||(listy&&!mk));
+    if(isTitle){ const ts=titleSec(content); if(ts){ cur=ts; titles.push(content.replace(/:\s*$/,'').trim()); } else ignoredT.push([li,l]); return; }
+    tSec[li]=cur;
+    const outsideCommas=content.replace(/\([^)]*\)/g,'').replace(/(\d),(\d)/g,'$1.$2');
+    const lead=lineItem(content);
+    const leadQty=lead&&lead.qty!=null&&/^\s*(\d|x\d|½|¼|¾|um\b|uma\b|dois\b|duas\b|tr[eê]s\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b|dez\b|doze\b|meia\b|meio\b)/i.test(content);
+    let single=false;
+    if(!/[,;]/.test(outsideCommas)&&q<=1&&lead){
+      if(leadQty) single=true;
+      else if(mk){ // sem quantidade no começo: só divide se forem vários produtos conhecidos sem ligação entre eles
+        const o=parseOld([content],opt); const allKnown=o.items.length>=2&&o.items.every(x=>!x.flag);
+        const conn=/\b(de|do|da|para|pra|sem|com|em)\b|\+/i.test(norm(content));
+        single=!(allKnown&&!conn);
+      }
+    }
+    if(single){ kind[li]='single'; singles.push([li,lead]); } else kind[li]='old';
+  });
+  const old=parseOld(lines.map((l,li)=>kind[li]==='old'?l:''),opt);
+  CFG=opt;
+  for(const it of old.items){ const ts=tSec[it.li]; if(ts&&(!it.sec||it.sec==='Outros')){ if(!it.sec&&it.flag==='nova') it.flag=null; it.sec=ts; } }
+  const items=old.items.slice();
+  for(const [li,x] of singles){ let sec=secOfName(x.base); const ts=tSec[li]; if((!sec||sec==='Outros')&&ts) sec=ts;
+    items.push({name:x.name,sec,qty:x.qty,unit:x.unit,flag:sec?null:'nova',li,key:canonKey(x.name),line:1}); }
+  items.sort((a,b)=>a.li-b.li);
+  const ignored=[...ignoredT.map(x=>x[1]),...old.ignored];
+  return {items, ignored, titles:titles.concat(old.titles||[]), style:old.style};
+}
+
 function learn(ph,sec){ ph=norm(ph).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); if(!ph) return; PH.set(ph,sec); ph.split(' ').forEach(w=>{WORDS.add(w);FUZW.add(w)});
   const kk=ph.split(' ').filter(w=>!['de','do','da','em','com'].includes(w)).join(' '); if(kk!==ph&&!PH.has(kk)) PH2.set(kk,ph); FUZ.clear(); }
 // base grande (Open Food Facts e irmãs): frases de produto e marcas. Não entra no corretor de digitação.
@@ -225,7 +320,8 @@ function addBase(base){
   let np=0, nb=0;
   for(const [b,prod,si,common] of base.b||[]){ const k=norm(b).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); if(!k) continue; if(!BRD.has(k)) BRD.set(k,(b===b.toUpperCase()&&b.length>3)?b.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):b); if(BR.has(k)) continue; BR.set(k, common?['','']:[prod||'', si>=0?SECS[si]:'']); nb++; }
   const CORE=FUZW; const sing=w=>{ if(CORE.has(w)) return w; for(const x of [w.replace(/oes$/,'ao'),w.replace(/aes$/,'ao'),w.replace(/ns$/,'m'),w.replace(/is$/,'l'),w.replace(/s$/,''),w.replace(/es$/,'')]) if(CORE.has(x)) return x; return w; };
-  for(const [p0,si] of base.p||[]){ const ph=norm(p0).split(' ').map(sing).join(' '); if(PH.has(ph)||BR.has(ph)) continue; PH.set(ph,SECS[si]); ph.split(' ').forEach(w=>WORDS.add(w)); np++; }
+  for(const [p0,si] of base.p||[]){ const ph=norm(p0).split(' ').map(sing).join(' '); if(PH.has(ph)||BR.has(ph)) continue;
+    PH.set(ph,SECS[si]); ph.split(' ').forEach(w=>WORDS.add(w)); np++; }
   if(base.acc) for(const [k,v] of Object.entries(base.acc)) if(!ACC[k]) ACC[k]=v;
   for(const [k,v] of BR){ if(/^\d/.test(k)&&k.includes(' ')&&k.length>=5){ const ph='marcanum'+NUMB.length; NUMB.push([new RegExp('(^|\\s)'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=\\s|$)','g'),'$1'+ph]); BR.set(ph,v); BRD.set(ph,BRD.get(k)||k); WORDS.add(ph); } }
   FUZ.clear(); baseInfo={phrases:np,brands:nb,products:base.n||0}; return baseInfo;
@@ -242,7 +338,7 @@ function read(text, learnedStyle){
   if(sig(fb)===sig(base)) return Object.assign(base,{usedFallback:false});
   return Object.assign(fb,{usedFallback:true});
 }
-return {parse, read, norm, learn, addBase, knows, sectionOf, brandOf, sections:SECS, info:()=>baseInfo};
+return {parse, read, norm, canonKey, titleSec, learn, addBase, knows, sectionOf, brandOf, sections:SECS, info:()=>baseInfo};
 
 
 }
