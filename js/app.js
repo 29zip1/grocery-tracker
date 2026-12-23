@@ -1,7 +1,7 @@
 /* Grocery Tracker: lista de compras do mercado. Tudo fica salvo neste aparelho. */
 (function(){
 'use strict';
-const VERSAO='1.1.0';
+const VERSAO='1.1.1';
 const CHAVE='gt:v1', CHAVE_COPIAS='gt:copias';
 const R=GTReader.createReader();
 const SECOES=R.sections.slice();
@@ -623,5 +623,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }
 window.__gt={E:()=>E,R,salvar,render,lerArquivo,linhasDaPlanilha,abrirConferencia,baseOk,montarBackup,validarBackup,lerCopias,guardarCopia,precisaAvisarBackup,VERSAO};
 render();
+// se os ícones não vieram (página guardada antes da atualização), busca e desenha de novo
+if(!self.ICONES){ const sc=document.createElement('script'); sc.src='js/icones.js?v=4'; sc.onload=()=>render(); document.head.appendChild(sc); }
 try{ const m=sessionStorage.getItem('gt:msg'); if(m){ sessionStorage.removeItem('gt:msg'); toast(m); } }catch(e){}
 })();
